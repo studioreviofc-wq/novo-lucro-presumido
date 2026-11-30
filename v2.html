@@ -327,7 +327,10 @@ header.top{background:var(--paper);padding:20px 24px;display:flex;justify-conten
 .off-logo .k{font-family:var(--mono);font-size:10px;letter-spacing:.35em;color:var(--gold)}
 .off-logo .n{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.05}
 .hr{width:100%;border-top:1px solid var(--line)}
-.price{font-size:32px;font-weight:700;color:var(--green);line-height:1.15}
+.price{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--green);line-height:1}
+.price .p-x{font-size:24px;font-weight:700;color:var(--ink2);padding-top:10px}
+.price .p-v{font-size:72px;font-weight:800;letter-spacing:-.04em;display:flex;align-items:flex-start;gap:4px}
+.price .p-v small{font-size:26px;font-weight:800;letter-spacing:0;margin-top:9px}
 .safe{display:flex;gap:8px 16px;font-size:13px;color:var(--muted);flex-wrap:wrap;justify-content:center}
 .safe span{display:inline-flex;align-items:center;gap:6px}
 .safe svg{flex:none;color:var(--gold)}
@@ -461,7 +464,7 @@ footer{background:var(--night);color:#CFCFD4;padding:42px 24px;text-align:center
   .rc-tot>span{font-size:18px;padding:12px 18px}
   .rc-tot .strike{font-size:19px}
   .off-t{padding:28px 20px}
-  .price{font-size:28px}
+  .price{gap:8px}.price .p-x{font-size:20px;padding-top:8px}.price .p-v{font-size:60px}.price .p-v small{font-size:22px;margin-top:7px}
   .pv-card{padding:30px 22px 32px}
   .pv-card h3{font-size:23px}
   .chk div{font-size:18px;gap:14px}
@@ -720,7 +723,7 @@ footer{background:var(--night);color:#CFCFD4;padding:42px 24px;text-align:center
       <div class="off-t">
         <div class="off-logo"><img src="img/logo-720.webp" alt="Mini curso Novo Lucro Presumido" width="720" height="240" loading="lazy"></div>
         <div class="hr"></div>
-        <div class="price">8x de R$ 5,38</div>
+        <div class="price"><span class="p-x">8x de</span><span class="p-v"><small>R$</small>5,38</span></div>
         <div style="color:var(--ink2)">ou R$ 37,00 à vista</div>
         <div class="hr"></div>
         <a class="cta" href="https://pay.hub.la/4BLFx9kVzdLgrdVSYGIo">QUERO O MEU</a>
@@ -784,7 +787,7 @@ footer{background:var(--night);color:#CFCFD4;padding:42px 24px;text-align:center
       <div class="off-t">
         <div class="off-logo"><img src="img/logo-720.webp" alt="Mini curso Novo Lucro Presumido" width="720" height="240" loading="lazy"></div>
         <div class="hr"></div>
-        <div class="price">8x de R$ 5,38</div>
+        <div class="price"><span class="p-x">8x de</span><span class="p-v"><small>R$</small>5,38</span></div>
         <div style="color:var(--ink2)">ou R$ 37,00 à vista</div>
         <div class="hr"></div>
         <a class="cta" href="https://pay.hub.la/4BLFx9kVzdLgrdVSYGIo">QUERO O MEU</a>
