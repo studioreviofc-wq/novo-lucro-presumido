@@ -374,6 +374,7 @@ header.top{background:var(--paper);padding:20px 24px;display:flex;justify-conten
 
 .rep{padding:60px 0}
 .rep .offer{margin:0 auto}
+#card-oferta,#card-oferta-2{scroll-margin-top:24px}
 
 /* ===== FAQ ===== */
 .faq{background:var(--bg);padding:72px 0}
@@ -575,7 +576,7 @@ footer{background:var(--night);color:#C9CFD8;padding:42px 24px;text-align:center
       </div>
 
       <div class="h-rest">
-        <a class="cta" href="#oferta">QUERO O SIMULADOR <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="cta" href="#card-oferta">QUERO O SIMULADOR <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
 
     </div>
@@ -711,7 +712,7 @@ footer{background:var(--night);color:#C9CFD8;padding:42px 24px;text-align:center
 
     <h2 class="rv">Mas, somente hoje, você pode ter acesso às aulas do Novo Lucro Presumido por um valor muito mais acessível:</h2>
 
-    <div class="card offer rv">
+    <div class="card offer rv" id="card-oferta">
       <div class="off-m off-img"><img src="https://academiaelitefiscal.com.br/wp-content/uploads/2026/11/todos_os_entregaveis.webp" width="440" height="425" loading="lazy" alt="Todos os entregáveis do mini curso Novo Lucro Presumido"></div>
       <div class="off-t">
         <div class="off-logo"><img src="https://academiaelitefiscal.com.br/wp-content/uploads/2026/11/logo-720.webp" alt="Mini curso Novo Lucro Presumido" width="720" height="240" loading="lazy"></div>
@@ -749,7 +750,7 @@ footer{background:var(--night);color:#C9CFD8;padding:42px 24px;text-align:center
     <div class="esc-end rv">
       <h2 class="h2">Eu sei (e você também sabe):<br><span class="green">a opção 2 é a mais inteligente</span>.</h2>
       <p>Então clique no botão abaixo e garanta agora o mini curso Novo Lucro Presumido.</p>
-      <a class="cta" href="#oferta" style="margin-top:12px">QUERO A OPÇÃO 2 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="cta" href="#card-oferta" style="margin-top:12px">QUERO A OPÇÃO 2 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -763,7 +764,7 @@ footer{background:var(--night);color:#C9CFD8;padding:42px 24px;text-align:center
       <p class="d">Professor e profissional com mais de 15 anos de atuação na área tributária.</p>
       <p class="d">Ao longo da carreira, analisou mais de R$ 50 milhões em autos de infração de ICMS, desenvolvendo uma abordagem voltada para identificar onde os erros acontecem e quais perguntas precisam ser feitas antes de orientar um cliente.</p>
       <p class="d">Criador da Mentoria Contador Tributarista, fundador da Academia Elite Fiscal e responsável pela Pós-Graduação em Reforma Tributária e Compliance Empresarial reconhecida pelo MEC. Sua missão: transformar legislação complexa em conhecimento prático que gera resultados reais.</p>
-      <a class="cta" href="#oferta" style="align-self:flex-start;margin-top:8px">QUERO ESTUDAR COM BRUNO VIANA</a>
+      <a class="cta" href="#card-oferta-2" style="align-self:flex-start;margin-top:8px">QUERO ESTUDAR COM BRUNO VIANA</a>
     </div>
     <div class="prof-img rv"><img src="https://academiaelitefiscal.com.br/wp-content/uploads/2026/11/bruno-viana.jpg" loading="lazy" alt="Prof. Bruno Viana"></div>
   </div>
@@ -772,7 +773,7 @@ footer{background:var(--night);color:#C9CFD8;padding:42px 24px;text-align:center
 <!-- 16. Oferta repetida -->
 <section class="rep">
   <div class="wrap">
-    <div class="card offer rv">
+    <div class="card offer rv" id="card-oferta-2">
       <div class="off-m off-img"><img src="https://academiaelitefiscal.com.br/wp-content/uploads/2026/11/todos_os_entregaveis.webp" width="440" height="425" loading="lazy" alt="Todos os entregáveis do mini curso Novo Lucro Presumido"></div>
       <div class="off-t">
         <div class="off-logo"><img src="https://academiaelitefiscal.com.br/wp-content/uploads/2026/11/logo-720.webp" alt="Mini curso Novo Lucro Presumido" width="720" height="240" loading="lazy"></div>
@@ -1064,6 +1065,13 @@ footer{background:var(--night);color:#C9CFD8;padding:42px 24px;text-align:center
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) finalState();
   else run();
 })();
+
+/* botões levam direto ao card da oferta, centralizado na tela */
+document.querySelectorAll('a[href^="#card-oferta"]').forEach(a=>a.addEventListener('click',e=>{
+  const c=document.querySelector(a.getAttribute('href')); if(!c) return;
+  e.preventDefault();
+  c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:c.offsetHeight<innerHeight-48?'center':'start'});
+}));
 </script>
 </body>
 </html>
