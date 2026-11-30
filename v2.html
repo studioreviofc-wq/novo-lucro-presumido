@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novo Lucro Presumido v2</title>
+<meta name="description" content="Use o simulador pronto e descubra em minutos quanto cada cliente vai pagar em 2027 com a LC 239/2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F4F5;--paper:#FFFFFF;--sand:#F2F0EE;--line:#E6E3E1;
+  --ink:#161616;--ink2:#3D3D42;--muted:#6B6B72;
+  --night:#0B0B0C;--night2:#1A1A1C;--nline:#2E2E33;
+  --gold:#0094E3;--gold2:#4DB8F0;--goldd:#0072B0;
+  --green:#22A050;--green2:#1B8641;--red:#E5383B;--cell:#FFF5D4;
+  --serif:'DM Sans',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;letter-spacing:-.025em}
+h1{font-weight:800;letter-spacing:-.035em}
+p{margin:0}
+img{max-width:100%}
+a{color:var(--goldd)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.gold{color:var(--gold)}.gold2{color:var(--gold2)}.green{color:var(--green)}
+.pill{display:inline-block;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:500}
+.pill-dark{border:1px solid var(--nline);color:var(--sand)}
+.pill-sand{background:var(--sand)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 36px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;font-size:17px;text-decoration:none;letter-spacing:.02em;text-align:center;transition:background .2s,transform .2s var(--ease)}
+.cta:hover{background:var(--green2);color:#fff;transform:translateY(-2px)}
+.cta svg{transition:transform .2s var(--ease)}.cta:hover svg{transform:translateX(3px)}
+section{position:relative}
+h2,.h2{font-size:clamp(27px,3vw,36px);line-height:1.18;font-weight:700}
+.center{text-align:center}
+
+/* revelação ao rolar */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+/* hover dos cards (no mobile ativa pela rolagem) */
+.lift{transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.lift:hover,.lift.is-active{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 40px -18px rgba(22,22,22,.28)}
+
+/* ===== topo ===== */
+.logo-img{display:block;height:64px;width:auto}
+.off-logo img{display:block;height:72px;width:auto;margin:0 auto}
+.foot-logo{display:block;height:60px;width:auto;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-ic{width:44px;height:44px;border-radius:10px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.logo-k{font-family:var(--mono);font-size:11px;letter-spacing:.35em;color:var(--goldd)}
+.logo-n{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.1}
+header.top{background:var(--paper);padding:20px 24px;display:flex;justify-content:center}
+.bar{background:var(--gold);color:#fff;text-align:center;padding:16px 20px;font-weight:700;font-size:20px;line-height:1.35;text-wrap:balance}
+
+/* ===== HERO ===== */
+.hero{padding:44px 0 60px;overflow:hidden}
+.hero-panel{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;padding:8px 0;isolation:isolate}
+.hero-panel::before{content:"";position:absolute;left:50%;top:150px;width:1000px;height:760px;transform:translateX(-50%);z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:36px 36px;opacity:.6;-webkit-mask-image:radial-gradient(50% 50% at 50% 55%,#000 15%,transparent 75%);mask-image:radial-gradient(50% 50% at 50% 55%,#000 15%,transparent 75%)}
+.hero-panel::after{content:"";position:absolute;width:640px;height:640px;left:50%;top:58%;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(circle,rgba(77,184,240,.30),transparent 62%);filter:blur(12px)}
+.h-title{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:760px}
+.h-title h1{font-size:clamp(28px,3.6vw,44px);line-height:1.12}
+.h-title h1 span{color:var(--green)}
+.h-title p{font-size:18px;color:var(--ink2);max-width:600px}
+.h-sim{width:100%;max-width:820px;min-width:0;margin-top:6px;text-align:left}
+.h-rest{position:relative;z-index:7;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:4px}
+.h-rest small{font-size:13px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:9px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-weight:600;font-size:14.5px;box-shadow:0 6px 16px -10px rgba(22,22,22,.3)}
+.bdg-ic{width:22px;height:22px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+
+/* ===== SIMULADOR ANIMADO (planilha dentro do aparelho) ===== */
+.stage-dev{position:relative;max-width:820px;margin:0 auto;perspective:1800px}
+.stage-dev::after{content:"";position:absolute;left:10%;right:10%;bottom:-34px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(22,22,22,.28),transparent);filter:blur(8px);z-index:-1}
+.device{position:relative;padding:13px;border-radius:42px;background:linear-gradient(150deg,#2E2F33 0%,#0D0D0F 38%,#1A1B1E 100%);box-shadow:0 0 0 1px #45464B,inset 0 0 0 1px rgba(255,255,255,.07),inset 0 0 0 5px #070708,0 80px 120px -60px rgba(22,22,22,.6),0 40px 70px -40px rgba(22,22,22,.45);transition:transform .9s var(--ease);will-change:transform}
+.dv-cam{position:absolute;left:50%;top:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#222226;box-shadow:inset 0 0 0 1px #000}
+.screen{--gl:#E6E4DF;position:relative;height:476px;border-radius:30px;overflow:hidden;background:#EFF0EC;display:flex;flex-direction:column;color:var(--ink);font-size:12px;font-variant-numeric:tabular-nums}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 30%);z-index:9}
+.sb{position:relative;flex:none;height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:11px;font-weight:700}
+.sb-ic{display:flex;gap:5px;align-items:center}
+.isl{display:none}
+/* barra do arquivo */
+.xl-top{flex:none;display:flex;align-items:center;gap:10px;padding:2px 14px 8px;min-width:0}
+.xl-ic{width:28px;height:28px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.xl-name{min-width:0;line-height:1.2}
+.xl-name b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xl-name small{display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted)}
+.xl-name small i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.xl-share{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#fff;background:var(--ink);padding:6px 12px;border-radius:999px}
+/* ferramentas */
+.xl-tool{flex:none;display:flex;align-items:center;gap:1px;margin:0 10px;padding:4px 6px;background:#fff;border-radius:10px;box-shadow:0 0 0 1px rgba(16,24,40,.05);overflow:hidden;color:var(--ink2)}
+.tb{flex:none;min-width:26px;height:26px;padding:0 5px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.tb.on{background:#E4F1E9;color:var(--green)}
+.tsep{flex:none;width:1px;height:16px;background:var(--gl);margin:0 4px}
+.tb-font{min-width:auto;gap:6px;padding:0 8px;border:1px solid var(--gl);font-weight:500;color:var(--muted)}
+/* barra de fórmulas */
+.xl-fx{flex:none;display:flex;align-items:center;gap:0;margin:8px 10px 0;height:30px;background:#fff;border:1px solid var(--gl);border-bottom:0;border-radius:10px 10px 0 0;font-size:12px;min-width:0;overflow:hidden}
+.fx-ref{flex:none;width:52px;height:100%;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--gl);font-weight:600;color:var(--ink2)}
+.fx-i{flex:none;padding:0 9px;font-style:italic;font-weight:700;color:var(--green)}
+.fx-val{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-family:var(--mono);font-size:11.5px}
+.fx-val::after{content:"";display:inline-block;width:1px;height:12px;background:var(--ink);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* área da grade */
+.xl-grid{position:relative;flex:1;min-height:0;margin:0 10px;background:#fff;border:1px solid var(--gl);overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;transform:translateY(10px);filter:blur(5px);transition:opacity .5s var(--ease),transform .6s var(--ease),filter .5s;pointer-events:none}
+.scene.on{opacity:1;transform:none;filter:none}
+.sheet{position:relative;display:grid;grid-auto-rows:23px;grid-template-rows:22px}
+.sh-fill{grid-template-columns:34px 58px minmax(0,1fr) 128px 64px 90px}
+.sh-param{grid-template-columns:34px minmax(0,1fr) 104px 88px 116px 64px}
+.sh-res{grid-template-columns:34px minmax(0,1.2fr) 82px 82px 44px 44px 86px minmax(0,1fr) minmax(0,1fr)}
+.c{position:relative;display:flex;align-items:center;min-width:0;padding:0 7px;border-right:1px solid var(--gl);border-bottom:1px solid var(--gl);background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c>span{position:relative;z-index:1;overflow:hidden;text-overflow:ellipsis}
+.corner,.ch,.rh{background:#F7F7F5;color:#9097A1;font-size:10.5px;font-weight:500;justify-content:center;padding:0;transition:background .3s,color .3s,box-shadow .3s}
+.ch.hl{background:#E4F1E9;color:var(--green);font-weight:700;box-shadow:inset 0 -2px 0 var(--green)}
+.rh.hl{background:#E4F1E9;color:var(--green);font-weight:700;box-shadow:inset -2px 0 0 var(--green)}
+.ttl{font-weight:700;font-size:13px;border-right-color:transparent}
+.note{color:var(--muted);font-size:11px;border-right-color:transparent}
+.lbl{color:var(--muted);font-size:10.5px;font-weight:600;letter-spacing:.06em}
+.hd{background:var(--ink);color:#fff;font-weight:600;font-size:11px;border-right-color:rgba(255,255,255,.12)}
+.c.inp{background:var(--cell)}
+.r{justify-content:flex-end}
+.ctr{justify-content:center}
+.b{font-weight:700}
+.tot{font-weight:700;box-shadow:inset 0 1.5px 0 var(--ink)}
+.pos{background:#EDF6F0;color:var(--green);font-weight:700}
+.mut{color:#A4A9B0}
+.dot{display:inline-block;vertical-align:1px;width:7px;height:7px;border-radius:50%;flex:none;margin-right:6px}
+.d-sv{background:var(--gold)}.d-co{background:var(--ink)}.d-ho{background:var(--green)}
+.tri{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--sand);color:var(--goldd)}
+.tri.t2{background:#DCEBE2;color:var(--green)}
+.c .v{opacity:0;transition:opacity .3s}
+.c.show .v{opacity:1}
+.flash{animation:flash .9s var(--ease)}
+@keyframes flash{0%{background:#CFE9D9}100%{}}
+/* barras de dados (formatação condicional) */
+.db::before{content:"";position:absolute;left:3px;top:4px;bottom:4px;width:0;border-radius:3px;background:linear-gradient(90deg,rgba(22,22,22,.2),rgba(22,22,22,.07));transition:width 1.1s var(--ease)}
+.db.acc::before{background:linear-gradient(90deg,var(--gold),rgba(77,184,240,.35))}
+.db.go::before{width:var(--w)}
+/* seleção animada */
+.sel{position:absolute;left:0;top:0;width:0;height:0;border:2px solid var(--green);z-index:4;pointer-events:none;opacity:0;transition:transform .35s var(--ease),width .35s var(--ease),height .35s var(--ease),opacity .2s;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.sel.show{opacity:1}
+.sel i{position:absolute;right:-5px;bottom:-5px;width:7px;height:7px;background:var(--green);border:1.5px solid #fff}
+/* gráfico inserido na planilha */
+.xchart{position:absolute;right:10px;top:30px;width:calc(50% - 160px);min-width:200px;height:214px;background:#fff;border:1px solid #D9D6CF;border-radius:4px;padding:10px 12px 8px;display:flex;flex-direction:column;z-index:3;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .5s var(--ease),transform .6s var(--ease);box-shadow:0 12px 30px -16px rgba(22,22,22,.35)}
+.res-on .xchart{opacity:1;transform:none}
+.xchart>b{font-size:11.5px}
+.xchart>small{font-size:10px;color:var(--muted)}
+.hdl{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--green);border-radius:50%}
+.hdl.a{left:-4px;top:-4px}.hdl.b{right:-4px;top:-4px}.hdl.c{left:-4px;bottom:-4px}.hdl.d{right:-4px;bottom:-4px}
+.xc-plot{position:relative;flex:1;padding-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;margin-top:10px;border-bottom:1px solid var(--gl);background:linear-gradient(var(--gl) 1px,transparent 1px) 0 0/100% 25%}
+.xc-col{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.xc-bar{width:100%;max-width:34px;height:0;border-radius:6px 6px 2px 2px;background:var(--green);transition:height .9s var(--ease)}
+.xc-col:nth-child(2) .xc-bar{background:var(--ink)}
+.xc-v{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .4s .8s}
+.res-on .xc-v{opacity:1}
+.xc-x{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px;font-size:10px;color:var(--muted);text-align:center}
+/* abas e status */
+.xl-tabs{flex:none;display:flex;align-items:center;gap:2px;height:36px;padding:0 10px 6px;min-width:0}
+.xl-add{flex:none;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--muted);margin-right:4px}
+.st{flex:none;position:relative;padding:6px 12px;border-radius:0 0 8px 8px;font-size:11.5px;font-weight:500;color:var(--muted);transition:background .3s,color .3s}
+.st.on{background:#fff;color:var(--green);font-weight:700;box-shadow:0 1px 0 1px rgba(16,24,40,.05)}
+.st.on::before{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;border-radius:2px;background:var(--green)}
+.xl-sum{margin-left:auto;flex:none;font-size:11px;color:var(--muted);white-space:nowrap}
+.xl-sum b{color:var(--ink);font-weight:700}
+/* toque */
+.tap{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:rgba(255,255,255,.55);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(22,22,22,.35);z-index:20;pointer-events:none;opacity:0;transition:transform .6s var(--ease),opacity .3s}
+.tap.show{opacity:1}
+.tap.click{animation:press .35s var(--ease)}
+.tap::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--green);opacity:0}
+.tap.click::after{animation:ripple .55s var(--ease)}
+@keyframes press{50%{scale:.8}}
+@keyframes ripple{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.3);opacity:0}}
+/* cartões flutuantes */
+.float{position:absolute;z-index:6;display:flex;align-items:center;gap:11px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 28px 50px -22px rgba(22,22,22,.45),0 0 0 1px rgba(22,22,22,.06);text-align:left;opacity:0;transform:translateY(16px) scale(.94);transition:opacity .5s var(--ease),transform .7s var(--ease);pointer-events:none}
+.float.on{opacity:1;transform:none}
+.fi{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.float b{display:block;font-size:13.5px;line-height:1.25;white-space:nowrap}
+.float small{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
+.f1{left:-196px;top:30%}.f1 .fi{background:var(--gold)}
+.f2{right:-196px;bottom:24%}.f2 .fi{background:var(--green)}
+@media (max-width:1240px){.f1{left:-30px;top:auto;bottom:-28px}.f2{right:-30px;bottom:-28px}}
+
+/* ===== notícias ===== */
+.news{background:var(--paper);padding:72px 0}
+.news-st{display:flex;flex-direction:column;gap:36px;max-width:680px;margin:40px auto 0}
+.np{position:relative;margin:0;text-align:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.np:nth-child(odd){transform:rotate(-.8deg)}
+.np:nth-child(even){transform:rotate(.8deg)}
+.np:hover,.np.is-active{transform:rotate(0) translateY(-4px)}
+.np picture,.np img{display:block;width:100%;height:auto}
+.np img{border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:0 2px 4px rgba(22,22,22,.06),0 24px 48px -24px rgba(22,22,22,.35);transition:box-shadow .5s}
+.np:hover img,.np.is-active img{box-shadow:0 2px 4px rgba(22,22,22,.06),0 32px 60px -24px rgba(22,22,22,.45)}
+
+/* ===== dor ===== */
+.dor{background:var(--night);color:var(--bg);padding:72px 0;overflow:hidden}
+.dor::before{content:"";position:absolute;left:50%;top:-200px;width:800px;height:500px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(77,184,240,.12),transparent)}
+.dor .wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.dor h2{max-width:760px}
+.dor p{color:#CFCFD4;max-width:640px}
+.dor img{display:block;width:100%;max-width:560px;height:auto;margin-top:12px;border-radius:20px}
+
+/* ===== alerta ===== */
+.alerta{background:var(--night2);padding:120px 0 80px}
+.al-card{position:relative;max-width:760px;margin:0 auto;border-radius:22px;background:#F4F6F9;text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 80px -20px rgba(0,0,0,.6)}
+.al-top{background:var(--gold);border-radius:22px 22px 0 0;padding:104px 48px 40px}
+.al-top h3{color:#fff;font-size:34px;line-height:1.22;font-weight:800;letter-spacing:-.02em;text-wrap:balance;max-width:620px;margin:0 auto}
+.al-ic{position:absolute;left:50%;top:-74px;width:152px;height:152px;margin-left:-76px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#1F3F86,#0B1B45 72%);border:9px solid #EEF1F6;box-shadow:0 18px 40px -8px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.08),inset 0 -8px 18px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:2;animation:alPulse 2.4s ease-in-out infinite}
+.al-ic svg{width:86px;height:80px;margin-top:-4px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+@keyframes alPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.al-ic{animation:none}}
+.al-body{padding:40px 56px 48px;display:flex;flex-direction:column;gap:14px}
+.al-body p{color:var(--ink2);font-size:21px;line-height:1.6;text-wrap:pretty}
+.al-body strong{color:var(--ink);font-weight:800}
+
+/* ===== benefícios ===== */
+.ben{padding:72px 0}
+.ben-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin:30px auto 0}
+.ben-c{padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;font-weight:700;font-size:19px;line-height:1.4}
+.ben-c .ic-w{width:auto;height:auto;background:none;border-radius:0;color:var(--gold)}
+.ic-w{width:56px;height:56px;border-radius:14px;background:var(--sand);display:flex;align-items:center;justify-content:center}
+
+/* ===== entregáveis ===== */
+.ent{background:var(--paper);padding:72px 0;position:relative}
+.sdiv{position:absolute;left:50%;top:-40px;width:88px;height:88px;margin-left:-44px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;z-index:3}
+.sdiv span{width:56px;height:56px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;animation:sdivB 2s ease-in-out infinite}
+@keyframes sdivB{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.sdiv span{animation:none}}
+.ent .wrap{display:flex;flex-direction:column;gap:20px}
+.del{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:20px;overflow:hidden}
+.del.rev .del-m{order:2}
+.del-m{min-height:280px;display:flex;align-items:center;justify-content:center;padding:32px;position:relative;overflow:hidden}
+.del-aula{padding:0;min-height:0;aspect-ratio:495/338;background:#0094E4;overflow:visible;z-index:2;align-self:stretch}
+.del-aula img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none}
+.del-aula+.del-t{padding-left:48px}
+.del-img{padding:0;min-height:0;background:#0094E4}
+.del-img img{display:block;width:100%;height:100%;object-fit:cover}
+.del-t{padding:36px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.del-t h3{font-size:26px;line-height:1.2}
+.del-t p{color:var(--ink2)}
+.bg-ink{background:var(--ink)}.bg-gold{background:var(--gold)}.bg-n2{background:var(--night2)}.bg-green{background:var(--green)}
+.mk{background:var(--paper);border-radius:10px;box-shadow:0 22px 44px rgba(0,0,0,.35);transition:transform .5s var(--ease)}
+.del:hover .mk,.del.is-active .mk{transform:translateY(-6px) rotate(-1deg)}
+.mk-video{width:100%;max-width:340px;aspect-ratio:16/9;padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.mk-video .k{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--goldd)}
+.mk-video .t{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.1}
+.mk-video .s{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.play{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(34,160,80,.15)}
+.mk-doc{width:200px;height:260px;padding:18px;display:flex;flex-direction:column;gap:8px;border-radius:8px}
+.mk-doc .k{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--goldd)}
+.ln{height:6px;background:var(--sand);border-radius:3px}
+.mk-doc .tot{margin-top:auto;border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;font-size:11px;font-weight:600}
+.mk-tab{width:100%;max-width:340px;overflow:hidden;font-size:12px}
+.mk-tab .hd{background:var(--green);color:#fff;padding:8px 12px;font-weight:600}
+.mk-tab .tg{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1px;background:var(--line)}
+.mk-tab .tg>div{background:var(--paper);padding:8px}
+.mk-tab .tg .y{background:var(--cell)}
+.mk-tab .tg .h{background:var(--ink);color:var(--bg);font-weight:600}
+.mk-tab .tg .n{font-family:var(--mono);text-align:right}
+.mk-tab .tg .tt{font-weight:700;color:var(--green)}
+
+.tambem{background:var(--night);color:var(--bg);padding:46px 0;text-align:center}
+.tambem h2{margin-top:14px}
+.bonus{background:var(--paper);padding:48px 0 72px}
+.mk-cls{width:100%;max-width:340px;overflow:hidden;font-size:12px}
+.mk-cls .r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.mk-cls .r span{padding:8px}
+.mk-cls .r+.r{border-top:1px solid var(--line)}
+.mk-cls .hd{background:var(--ink);color:var(--bg);font-weight:600}
+.mk-cls .ok{color:var(--green);font-weight:700}
+
+/* ===== para você ===== */
+.pv{background:var(--night);padding:60px 0}
+.pv-card{max-width:640px;margin:0 auto;background:var(--night2);border:1px solid var(--nline);border-radius:20px;padding:40px 40px 42px;color:var(--bg)}
+.pv-card h3{font-size:26px;line-height:1.25;margin-bottom:26px;text-wrap:balance;text-align:center}
+.chk{position:relative;display:flex;flex-direction:column;gap:22px;--fill:0px}
+.chk::before,.chk::after{content:"";position:absolute;left:16px;top:16px;width:2px;margin-left:-1px;border-radius:2px}
+.chk::before{bottom:16px;background:var(--nline)}
+.chk::after{height:var(--fill);background:var(--gold);transition:height .45s cubic-bezier(.3,.7,.2,1)}
+.chk div{position:relative;z-index:1;display:flex;gap:16px;align-items:flex-start;font-size:19px;line-height:1.5;color:rgba(255,255,255,.62);transition:color .3s}
+.chk svg{flex:none;box-sizing:content-box;width:16px;height:16px;padding:7px;border-radius:50%;background:var(--night2);border:1.5px solid rgba(255,255,255,.22);stroke:rgba(255,255,255,.45);transition:background .3s,border-color .3s,stroke .3s,transform .3s}
+.chk div.on{color:#fff}
+.chk div.on svg{background:var(--gold);border-color:var(--gold);stroke:#fff;transform:scale(1.08)}
+
+.enfim{background:var(--ink);color:var(--bg);padding:56px 0;text-align:center}
+.enfim .wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.enfim h2{max-width:720px}
+.enfim .big{font-family:var(--serif);font-size:clamp(22px,2.6vw,29px);color:var(--gold2);font-weight:600}
+
+/* ===== oferta ===== */
+.oferta{padding:72px 0}
+.oferta .wrap{display:flex;flex-direction:column;align-items:center;gap:34px}
+.recap{width:100%;max-width:680px;padding:40px 40px 36px}
+.recap h3{font-size:26px;line-height:1.25;text-align:center;margin-bottom:22px;text-wrap:balance}
+.rc-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--sand);padding:12px 0;font-size:19px;line-height:1.45}
+.rc-row>span:first-child{display:flex;gap:12px}
+.rc-row .ok{color:var(--green);font-weight:800}
+.strike{font-family:var(--sans);color:var(--red);text-decoration:line-through;white-space:nowrap;font-weight:700}
+.recap .strike{position:relative;display:inline-block;text-decoration:none}
+.recap .strike::after{content:"";position:absolute;left:-3px;right:-3px;top:54%;height:2.5px;margin-top:-1px;border-radius:2px;background:currentColor}
+.rc-row .strike{font-size:19px}
+.rc-tot{margin-top:26px;text-align:center}
+.rc-tot>span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 24px;font-weight:700;font-size:21px}
+.rc-tot .strike{font-size:23px;margin-left:4px}
+/* animação: preço entra, risca; no fim o total */
+.recap.anim .rc-row .strike{opacity:0;transform:translateX(16px);transition:opacity .4s ease var(--d),transform .55s cubic-bezier(.2,.8,.2,1) var(--d)}
+.recap.anim .strike::after{transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.3,1) calc(var(--d) + .4s)}
+.recap.anim .rc-tot>span{opacity:0;transform:translateY(10px) scale(.92);transition:opacity .45s ease var(--dt),transform .6s cubic-bezier(.2,1.4,.4,1) var(--dt)}
+.recap.go .rc-row .strike{opacity:1;transform:none}
+.recap.go .strike::after{transform:scaleX(1)}
+.recap.go .rc-tot>span{opacity:1;transform:none;animation:rcPulse .7s ease calc(var(--dt) + 1.1s)}
+@keyframes rcPulse{0%,100%{box-shadow:0 0 0 0 rgba(229,56,59,0)}40%{box-shadow:0 0 0 8px rgba(229,56,59,.14)}}
+.oferta h2{text-align:center;max-width:720px}
+.offer{width:100%;max-width:880px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;box-shadow:0 30px 70px -20px rgba(22,22,22,.25)}
+.off-m{background:var(--ink);min-height:300px;display:flex;align-items:center;justify-content:center;padding:28px;position:relative;overflow:hidden}
+.off-m::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(77,184,240,.3),transparent 65%)}
+.off-ap{position:relative;background:var(--paper);border-radius:8px;width:150px;height:200px;transform:rotate(-6deg);box-shadow:0 18px 40px rgba(0,0,0,.4);padding:14px}
+.off-ap .k{font-family:var(--mono);font-size:8px;letter-spacing:.2em;color:var(--goldd)}
+.off-ap .t{font-family:var(--serif);font-size:16px;font-weight:600;margin-top:8px;line-height:1.1}
+.off-sm{position:relative;background:var(--green);border-radius:8px;width:170px;height:110px;margin-left:-30px;margin-top:90px;transform:rotate(4deg);box-shadow:0 18px 40px rgba(0,0,0,.4);padding:12px;color:#fff}
+.off-sm .k{font-family:var(--mono);font-size:8px;letter-spacing:.2em}
+.off-sm .t{font-weight:700;font-size:14px;margin-top:6px;line-height:1.2}
+.off-t{padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.off-logo .k{font-family:var(--mono);font-size:10px;letter-spacing:.35em;color:var(--gold)}
+.off-logo .n{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.05}
+.hr{width:100%;border-top:1px solid var(--line)}
+.price{font-size:32px;font-weight:700;color:var(--green);line-height:1.15}
+.safe{display:flex;gap:8px 16px;font-size:13px;color:var(--muted);flex-wrap:wrap;justify-content:center}
+.safe span{display:inline-flex;align-items:center;gap:6px}
+.safe svg{flex:none;color:var(--gold)}
+
+/* ===== acesso ===== */
+.acesso{background:var(--paper);padding:60px 0}
+.ac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.ac-c{padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.ac-c .ic-w{width:auto;height:auto;background:none;border-radius:0;color:var(--gold);margin-bottom:4px}
+.ac-c h3{font-size:21px;font-weight:800;line-height:1.25}
+.ac-c p{font-size:17px;line-height:1.5;color:var(--ink2)}
+
+/* ===== escolhas ===== */
+.esc-h{background:var(--night);padding:42px 0;text-align:center;color:var(--bg)}
+.esc{padding:60px 0}
+.esc .wrap{display:flex;flex-direction:column;align-items:center;gap:30px}
+.esc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%;max-width:860px}
+.op{padding:28px;display:flex;flex-direction:column;gap:12px}
+.op.good{border:2px solid var(--green)}
+.op-top{display:flex;align-items:center;gap:16px}
+.emo{flex:none;width:72px;height:72px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1}
+.op-top>div{display:flex;flex-direction:column;gap:8px}
+.op h3{font-size:23px;line-height:1.2}
+.op p{color:var(--ink2)}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;color:#fff}
+.esc-end{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.esc-end p{color:var(--ink2)}
+
+/* ===== professor ===== */
+.prof{background:var(--ink);color:var(--bg);padding:72px 0;overflow:hidden}
+.prof .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.prof-t{display:flex;flex-direction:column;gap:16px}
+.prof-t .nm{font-weight:700;font-size:20px}
+.prof-t p.d{color:#DADADE}
+.prof-img{position:relative;max-width:400px;width:100%;margin:0 auto}
+.prof-img::before{content:"";position:absolute;inset:auto -18px -18px auto;width:70%;height:70%;border-radius:20px;background:var(--gold);z-index:0}
+.prof-img img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--nline)}
+
+.rep{padding:60px 0}
+.rep .offer{margin:0 auto}
+
+/* ===== FAQ ===== */
+.faq{background:var(--bg);padding:72px 0}
+.faq .wrap{max-width:820px}
+.faq-l{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.faq details{padding:0 26px;border-radius:16px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.faq details:hover,.faq details.is-active,.faq details[open]{border-color:var(--gold);box-shadow:0 18px 40px -22px rgba(22,22,22,.28)}
+.faq summary{cursor:pointer;list-style:none;min-height:70px;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:19px;font-weight:700;line-height:1.35;transition:color .25s}
+.faq summary::-webkit-details-marker{display:none}
+.faq details[open] summary{color:var(--gold)}
+.faq summary i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);position:relative;transition:transform .35s var(--ease),background .25s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;border-radius:2px;background:#fff;transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--ink)}
+.faq details p{padding:0 50px 22px 0;font-size:17px;line-height:1.6;color:var(--ink2);animation:faqIn .35s ease}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+footer{background:var(--night);color:#CFCFD4;padding:42px 24px;text-align:center;font-size:14px}
+.copy{background:var(--night2);color:var(--bg);text-align:center;padding:14px;font-size:14px}
+
+/* ===== responsivo ===== */
+@media (max-width:900px){
+  .hero-panel::after{width:420px;height:420px}
+  .del,.offer,.prof .wrap{grid-template-columns:minmax(0,1fr)}
+  .del.rev .del-m{order:0}
+  .prof .wrap{gap:36px}
+}
+@media (max-width:640px){
+  .bar{font-size:18px;padding:14px 18px}
+  body .h-title h1{font-size:35px;line-height:1.1;text-wrap:balance}
+  /* H2 no mobile: maiores e com quebras equilibradas */
+  h2,.h2{text-wrap:balance;letter-spacing:-.03em}
+  h2,.h2{font-size:31px;line-height:1.16}
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .hero{padding:30px 0 44px}
+  .hero-panel{gap:18px}
+  .hero-panel::before{top:200px;width:600px}
+  .h-title p{font-size:16px}
+  .h-sim{margin-top:2px}
+  .badge{font-size:13px;text-align:left}
+  .cta{width:100%;padding:0 20px}
+  /* aparelho vira smartphone */
+  .stage-dev{max-width:322px}
+  .device{padding:10px;border-radius:52px}
+  .dv-cam{display:none}
+  .screen{height:640px;border-radius:43px;font-size:11.5px}
+  .sb{height:46px;padding:0 26px 0 30px;font-size:13px}
+  .isl{display:block;position:absolute;left:50%;top:11px;width:92px;height:27px;margin-left:-46px;border-radius:20px;background:#000}
+  .xl-top{padding:2px 12px 8px}
+  .xl-share span{display:none}
+  .xl-share{padding:6px 8px}
+  .xl-tool{margin:0 8px}
+  .tb-font,.tsep.ex,.tb.ex{display:none}
+  .xl-fx{margin:8px 8px 0}
+  .fx-ref{width:42px}
+  .xl-grid{margin:0 8px}
+  .hp{display:none!important}
+  .sh-fill{grid-template-columns:24px 34px minmax(0,1fr) 80px 34px}
+  .sh-param{grid-template-columns:24px minmax(0,1fr) 40px 40px 50px}
+  .sh-res{grid-template-columns:22px minmax(0,1fr) 60px 58px 68px}
+  .sh-res .c{font-size:10px;padding:0 4px}
+  .c{padding:0 5px;font-size:11px}
+  .ttl{font-size:12px}
+  .hd{font-size:10px}
+  .dot{margin-right:4px}
+  .tri{padding:1px 4px;font-size:10px}
+  .xchart{left:8px;right:8px;top:250px;width:auto;min-width:0;height:168px}
+  .xl-tabs{padding:0 8px 8px;height:38px}
+  .st.ex,.xl-sum{display:none}
+  .st{padding:6px 10px;font-size:11px}
+  .float{padding:8px 12px 8px 8px;border-radius:15px;gap:9px}
+  .fi{width:32px;height:32px;border-radius:10px}
+  .float b{font-size:12px}.float small{font-size:11px}
+  .f1{left:-6px;top:auto;bottom:-24px}
+  .f2{right:-6px;bottom:-24px}
+  .news,.ben,.ent,.oferta,.prof,.dor{padding:56px 0}
+  .ben-grid,.ac-grid,.esc-grid{grid-template-columns:minmax(0,1fr)}
+  .del-m{min-height:240px;padding:26px}
+  .del-aula{min-height:0;padding:0;aspect-ratio:573/338;background:linear-gradient(90deg,#0094E4 86.4%,transparent 86.4%)}
+  .del-aula img{width:100%;height:auto}
+  .del-img{min-height:0;padding:0}
+  .del-img img{height:auto}
+  .del-aula+.del-t{padding-left:22px}
+  .del-t{padding:26px 22px}
+  .del-t h3{font-size:22px}
+  .recap{padding:28px 18px 26px}
+  .recap h3{font-size:22px}
+  .rc-row{font-size:17px;gap:12px}
+  .rc-row .strike{font-size:16px}
+  .rc-tot>span{font-size:18px;padding:12px 18px}
+  .rc-tot .strike{font-size:19px}
+  .off-t{padding:28px 20px}
+  .price{font-size:28px}
+  .pv-card{padding:30px 22px 32px}
+  .pv-card h3{font-size:23px}
+  .chk div{font-size:18px;gap:14px}
+  .alerta{padding:96px 0 56px}
+  .al-ic{width:116px;height:116px;margin-left:-58px;top:-56px;border-width:7px}
+  .al-ic svg{width:64px;height:60px}
+  .al-top{padding:78px 22px 30px}
+  .al-top h3{font-size:25px}
+  .al-body{padding:28px 22px 34px}
+  .al-body p{font-size:18px}
+  .op{padding:22px}
+  .emo{width:60px;height:60px;font-size:32px}
+  .op h3{font-size:20px}
+  .faq details{padding:0 18px}
+  .faq summary{font-size:17px;min-height:64px}
+  .faq summary i{width:30px;height:30px}
+  .faq details p{padding-right:0;font-size:16px}
+  .prof-t .cta{align-self:stretch!important;font-size:15px;min-height:60px;line-height:1.25}
+  .prof-img::before{inset:auto -8px -12px auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .scene,.xc-bar,.sel,.db::before,.device{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. Logo -->
+<header class="top">
+  <img src="img/logo-720.webp" alt="Mini curso Novo Lucro Presumido" width="720" height="240" class="logo-img">
+</header>
+
+<!-- 2. Barra -->
+<div class="bar">Seus clientes do Lucro Presumido já estão calculados para 2027?</div>
+
+<!-- 3. Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-panel">
+
+      <div class="h-title">
+        <h1>Use o simulador pronto e descubra <span>em minutos quanto cada cliente vai pagar em 2027</span> com a LC&nbsp;239…</h1>
+        <p>…antes do primeiro DARF do ano, quando a opção pelo regime trava para os 12 meses.</p>
+        <div class="badge"><span class="bdg-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Atualizado com a LC 239/2026, publicada em 24/11</div>
+      </div>
+
+      <div class="h-sim">
+        <div class="stage-dev" id="stageDev">
+          <div class="device" id="sim" role="img" aria-label="Animação da planilha Simulador do Lucro Presumido: preenche o faturamento de 2027, aplica o acréscimo de 20% da LC 239 na aba Parâmetros e mostra o IRPJ e a CSLL por trimestre na aba Resultado">
+            <span class="dv-cam"></span>
+            <div class="screen">
+              <div class="sb"><span>9:41</span><span class="isl"></span><span class="sb-ic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="23" height="11" viewBox="0 0 23 11" fill="none"><rect x=".5" y=".5" width="19" height="10" rx="3" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="14" height="7" rx="1.6" fill="currentColor"/><path d="M21 4v3" stroke="currentColor" stroke-linecap="round" opacity=".5"/></svg></span></div>
+
+              <div class="xl-top">
+                <span class="xl-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
+                <div class="xl-name"><b>Simulador_Lucro_Presumido.xlsx</b><small><i></i>Salvo automaticamente</small></div>
+                <span class="xl-share"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg><span>Compartilhar</span></span>
+              </div>
+
+              <div class="xl-tool" aria-hidden="true">
+                <span class="tb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span>
+                <span class="tb ex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></span>
+                <span class="tsep"></span>
+                <span class="tb tb-font">DM Sans<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 9 6 6 6-6"/></svg></span>
+                <span class="tsep ex"></span>
+                <span class="tb" style="font-weight:800">B</span>
+                <span class="tb" style="font-style:italic;font-family:Georgia,serif">I</span>
+                <span class="tb"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" fill="#FFF5D4" stroke="#C9B26A" stroke-width="1.5"/></svg></span>
+                <span class="tsep"></span>
+                <span class="tb on">R$</span>
+                <span class="tb">%</span>
+                <span class="tb ex">,00</span>
+                <span class="tsep"></span>
+                <span class="tb">Σ</span>
+                <span class="tb" style="font-style:italic">fx</span>
+                <span class="tb ex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg></span>
+                <span class="tb ex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-9"/></svg></span>
+              </div>
+
+              <div class="xl-fx"><span class="fx-ref" id="fxRef">C3</span><span class="fx-i">fx</span><span class="fx-val" id="fxVal">2026</span></div>
+
+              <div class="xl-grid">
+                <div class="scene" data-scene="fill"><div class="sheet sh-fill" id="shFill"></div></div>
+                <div class="scene" data-scene="param"><div class="sheet sh-param" id="shParam"></div></div>
+                <div class="scene" data-scene="res" id="res">
+                  <div class="sheet sh-res" id="shRes"></div>
+                  <div class="xchart"><span class="hdl a"></span><span class="hdl b"></span><span class="hdl c"></span><span class="hdl d"></span><b>A recolher por trimestre</b><small>IRPJ + CSLL · 2027</small><div class="xc-plot" id="xcPlot"></div><div class="xc-x"><span>1º tri</span><span>2º tri</span><span>3º tri</span><span>4º tri</span></div></div>
+                </div>
+              </div>
+
+              <div class="xl-tabs" id="tabs">
+                <span class="xl-add"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                <span class="st ex" data-tab="como">Como usar</span><span class="st" data-tab="fill">Preencher</span><span class="st" data-tab="param">Parâmetros</span><span class="st" data-tab="res">Resultado</span>
+                <span class="xl-sum">Soma: <b id="sumBar">0</b></span>
+              </div>
+            </div>
+            <span class="tap" id="ptr"></span>
+          </div>
+
+          <div class="float f1" id="f1"><span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></span><div><b>LC 239/2026 aplicada</b><small>Serviços: 32% → 38,4%</small></div></div>
+          <div class="float f2" id="f2"><span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>DARF do 1º trimestre</b><small>R$ 161.200 a recolher</small></div></div>
+        </div>
+      </div>
+
+      <div class="h-rest">
+        <a class="cta" href="#oferta">QUERO O SIMULADOR <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. Notícias -->
+<section class="news">
+  <div class="wrap center">
+    <h2 class="h2 rv" style="max-width:760px;margin:0 auto">O Lucro Presumido mudou de novo,<br><span class="gold">e todo mundo está falando disso</span></h2>
+    <div class="news-st">
+      <figure class="np rv"><picture><source media="(max-width:640px)" srcset="img/noticia1_mobile_1x.webp" width="1320" height="891"><img src="img/noticia1_desktop_1x.webp" width="2048" height="492" loading="lazy" alt="LC 239/2026 publicada: acréscimo de 20% nos percentuais de presunção do Lucro Presumido a partir de 2027"></picture></figure>
+      <figure class="np rv"><picture><source media="(max-width:640px)" srcset="img/noticia2_mobile_1x.webp" width="1320" height="1271"><img src="img/noticia2_desktop_1x.webp" width="2064" height="1240" loading="lazy" alt="Jornal Contábil: Senado aprova aumento da tributação do Lucro Presumido para empresas com receita acima de R$ 5 milhões"></picture></figure>
+      <figure class="np rv"><picture><source media="(max-width:640px)" srcset="img/noticia3_mobile_1x.webp" width="1320" height="1045"><img src="img/noticia3_desktop_1x.webp" width="2245" height="1052" loading="lazy" alt="OAB Nacional: OAB se manifesta contra mais um aumento de tributos"></picture></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Dor -->
+<section class="dor">
+  <div class="wrap">
+    <span class="pill pill-dark rv">Fala a verdade…</span>
+    <h2 class="rv">Você acompanhou a LC&nbsp;224, mal fechou 2026 e agora chegou a LC&nbsp;239</h2>
+    <p class="rv">E toda vez que abre a apuração de um cliente do Presumido, alguma destas dúvidas aparece:</p>
+    <img class="rv" src="img/dor2_1x.webp" width="1153" height="1364" loading="lazy" alt="Contadora pensativa diante do notebook, com quatro dúvidas sobre o Lucro Presumido em 2027">
+  </div>
+</section>
+
+<!-- 6. Alerta -->
+<section class="alerta">
+  <div class="wrap">
+    <div class="al-card rv">
+      <div class="al-ic"><svg viewBox="0 0 100 92" aria-hidden="true"><defs><linearGradient id="alTri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21F"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="alHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M43 9.5c3.1-5.4 10.9-5.4 14 0l38.6 67c3.1 5.4-.8 12-7 12H11.4c-6.2 0-10.1-6.6-7-12z" fill="#B86E00" transform="translate(0 3)"/><path d="M43 9.5c3.1-5.4 10.9-5.4 14 0l38.6 67c3.1 5.4-.8 12-7 12H11.4c-6.2 0-10.1-6.6-7-12z" fill="url(#alTri)"/><path d="M45.5 14c1.9-3.3 7.1-3.3 9 0l12 21c-10 4-23 4-33 0z" fill="url(#alHi)"/><rect x="44" y="28" width="12" height="35" rx="6" fill="#2B2100"/><circle cx="50" cy="74" r="6.5" fill="#2B2100"/></svg></div>
+      <div class="al-top">
+        <h3>O IRPJ com acréscimo de 20% vale desde 01/01/2027. A CSLL, a partir de 01/03/2027, no meio do 1º trimestre.</h3>
+      </div>
+      <div class="al-body">
+        <p>E a opção pelo regime vale para o ano inteiro, sem volta. Quem decidir no escuro descobre o custo só no fechamento. Com a aula, a apostila e o simulador, você <strong>chega ao primeiro DARF de 2027 sabendo quanto cada cliente vai pagar e se ainda vale ficar no Presumido.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Benefícios -->
+<section class="ben">
+  <div class="wrap center">
+    <h2 class="h2 rv">Com o mini&nbsp;curso Novo&nbsp;Lucro&nbsp;Presumido você vai:</h2>
+    <div class="ben-grid">
+      <div class="card ben-c rv lift"><div class="ic-w"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="4" width="30" height="40" rx="7" fill="currentColor"/><rect x="14" y="9" width="20" height="9" rx="2.5" fill="#fff"/><g fill="#fff"><circle cx="17" cy="25" r="2.6"/><circle cx="24" cy="25" r="2.6"/><circle cx="31" cy="25" r="2.6"/><circle cx="17" cy="32" r="2.6"/><circle cx="24" cy="32" r="2.6"/><circle cx="17" cy="39" r="2.6"/><circle cx="24" cy="39" r="2.6"/><rect x="28.4" y="29.4" width="5.2" height="12.2" rx="2.6"/></g></svg></div>Calcular o acréscimo na presunção sem confundir com o adicional do IRPJ</div>
+      <div class="card ben-c rv lift"><div class="ic-w"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="35" rx="8" fill="currentColor"/><rect x="13" y="3" width="6" height="12" rx="3" fill="currentColor" stroke="#fff" stroke-width="2"/><rect x="29" y="3" width="6" height="12" rx="3" fill="currentColor" stroke="#fff" stroke-width="2"/><path d="M16 29.5l5.5 5.5L32 24.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Dominar o limite trimestral, a sobra e o acerto do 4º trimestre</div>
+      <div class="card ben-c rv lift"><div class="ic-w"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="21.5" y="6" width="5" height="34" rx="2.5" fill="currentColor"/><rect x="13" y="38" width="22" height="6" rx="3" fill="currentColor"/><rect x="5" y="11" width="38" height="5" rx="2.5" fill="currentColor"/><circle cx="24" cy="8" r="4.5" fill="currentColor"/><path d="M2 29h16a8 8 0 0 1-16 0zM30 29h16a8 8 0 0 1-16 0z" fill="currentColor"/><path d="M10 15l-6 13M10 15l6 13M38 15l-6 13M38 15l6 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>Decidir Presumido ou Real com a margem de empate de 2027</div>
+      <div class="card ben-c rv lift"><div class="ic-w"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="currentColor"/><path d="M12 32l8.5-8.5 6 6L37 19" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 17.5h9.5V27" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Mostrar ao cliente o impacto da CBS no preço e na margem</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Entregáveis -->
+<section class="ent">
+  <div class="sdiv" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></div>
+  <div class="wrap">
+    <div class="center rv" style="margin-bottom:12px"><span class="pill pill-sand">E tem mais!</span><h2 class="h2" style="margin-top:14px">Veja tudo que você vai receber</h2></div>
+
+    <div class="del rv">
+      <div class="del-m del-aula">
+        <img src="img/aula_completa.webp?v=2" width="573" height="338" loading="lazy" alt="Aula Lucro Presumido em três tempos aberta no notebook">
+      </div>
+      <div class="del-t"><h3>Aula completa: Lucro Presumido em três tempos</h3><p>Como era até 2025, como é em 2026 com a LC 224 e como fica a partir de 2027 com a LC 239. Mais o capítulo especial sobre a troca do PIS/Cofins de 3,65% pela CBS não cumulativa.</p></div>
+    </div>
+
+    <div class="del rev rv">
+      <div class="del-m bg-gold">
+        <div class="mk mk-doc"><div class="k">MEMÓRIA DE CÁLCULO</div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><div class="tot"><span>Total</span><span class="mono">R$ 293.200</span></div></div>
+      </div>
+      <div class="del-t"><h3>Apostila de 30 páginas com 6 casos resolvidos</h3><p>Memória de cálculo linha a linha: serviços, comércio, receita irregular, ano abaixo de R$ 5 milhões com trimestre estourado, excedente menor que o já tributado e empresa com duas atividades.</p></div>
+    </div>
+
+    <div class="del rv">
+      <div class="del-m del-img">
+        <img src="img/simulador_do_lucro_presumido_ajustada.webp" width="496" height="336" loading="lazy" alt="Simulador IRPJ + CSLL 2026 e 2027 aberto no tablet, com o resultado por trimestre">
+      </div>
+      <div class="del-t"><h3>Simulador do Lucro Presumido (IRPJ + CSLL)</h3><p>Lance o faturamento por mês e por atividade, escolha o ano (2026 ou 2027) e veja, trimestre a trimestre, a base, o IRPJ, o adicional, a CSLL, o valor a recolher e o peso sobre a receita. Vem em duas versões: uma em branco e uma preenchida como exemplo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Também recebe -->
+<section class="tambem"><div class="wrap"><span class="pill pill-dark rv">Ainda não acabou!</span><h2 class="rv">Você também vai receber:</h2></div></section>
+<section class="bonus">
+  <div class="wrap">
+    <div class="del rv">
+      <div class="del-m bg-green">
+        <div class="mk mk-cls">
+          <div class="r hd"><span>Código</span><span>NCM</span><span>PIS/Cofins</span><span>cClassTrib</span></div>
+          <div class="r mono"><span>0001</span><span>••••.••.••</span><span class="ok">✓</span><span class="ok">✓</span></div>
+          <div class="r mono"><span>0002</span><span>••••.••.••</span><span class="ok">✓</span><span class="ok">✓</span></div>
+          <div class="r mono"><span>0003</span><span>••••.••.••</span><span class="ok">✓</span><span class="ok">✓</span></div>
+          <div class="r mono"><span>0004</span><span>••••.••.••</span><span class="ok">✓</span><span class="ok">✓</span></div>
+        </div>
+      </div>
+      <div class="del-t"><h3>Planilha de Classificação Fiscal</h3><p>Coloque o código do produto e a NCM dos seus clientes (a descrição também, se quiser), aproximadamente 10 a 15 mil itens de uma única vez. A planilha processa os dados e devolve a classificação de PIS/Cofins e o cClassTrib da CBS de cada item.</p><p>É mais do que suficiente para preparar todos os seus clientes para a Reforma Tributária.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Para você -->
+<section class="pv">
+  <div class="wrap">
+    <div class="pv-card rv">
+      <h3>As aulas do Novo Lucro Presumido são para você que:</h3>
+      <div class="chk">
+        <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tem clientes no Lucro Presumido e precisa fechar 2026 com o acerto certo</span></div>
+        <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atende empresas de serviços, comércio ou indústria no Lucro Presumido</span></div>
+        <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Precisa decidir, antes do primeiro DARF de 2027, quem fica no Presumido e quem vai para o Real</span></div>
+        <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Quer explicar ao cliente quanto a CBS de 11,3% muda o preço e a margem dele</span></div>
+        <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Não tem tempo de ler LC, IN e notícia solta e quer tudo organizado em um lugar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Enfim -->
+<section class="enfim">
+  <div class="wrap">
+    <span class="pill pill-dark rv">Enfim…</span>
+    <h2 class="rv">Se você quer apurar o Presumido de 2027 com segurança, do jeito que a lei saiu…</h2>
+    <p class="big rv">As aulas do Novo Lucro Presumido são para você!</p>
+  </div>
+</section>
+
+<!-- 12. Recapitulando + oferta -->
+<section class="oferta" id="oferta">
+  <div class="wrap">
+    <div class="card recap rv">
+      <h3>Recapitulando tudo que você vai receber</h3>
+      <div class="rc-row"><span><span class="ok">✓</span>Aula completa Lucro Presumido em três tempos</span><span class="strike">R$ 197,00</span></div>
+      <div class="rc-row"><span><span class="ok">✓</span>Apostila de 30 páginas com 6 casos resolvidos e checklist de fechamento de 2026</span><span class="strike">R$ 47,00</span></div>
+      <div class="rc-row"><span><span class="ok">✓</span>Simulador de IRPJ e CSLL (versão em branco + exemplo)</span><span class="strike">R$ 97,00</span></div>
+      <div class="rc-row"><span><span class="ok">✓</span>Planilha de Classificação Fiscal (PIS/Cofins + cClassTrib da CBS)</span><span class="strike">R$ 197,00</span></div>
+      <div class="rc-tot"><span>Tudo isso deveria custar: <span class="strike">R$ 538,00</span></span></div>
+    </div>
+
+    <h2 class="rv">Mas, somente hoje, você pode ter acesso às aulas do Novo Lucro Presumido por um valor muito mais acessível:</h2>
+
+    <div class="card offer rv">
+      <div class="off-m">
+        <div class="off-ap"><div class="k">APOSTILA</div><div class="t">Lucro Presumido em três tempos</div></div>
+        <div class="off-sm"><div class="k">SIMULADOR</div><div class="t">IRPJ + CSLL por trimestre</div></div>
+      </div>
+      <div class="off-t">
+        <div class="off-logo"><img src="img/logo-720.webp" alt="Mini curso Novo Lucro Presumido" width="720" height="240" loading="lazy"></div>
+        <div class="hr"></div>
+        <div class="price">[PARCELAS] de R$ [VALOR]</div>
+        <div style="color:var(--ink2)">ou R$ 37,00 à vista</div>
+        <div class="hr"></div>
+        <a class="cta" href="#checkout">QUERO O MEU</a>
+        <div class="safe"><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="16" r="1.8" fill="#fff"/></svg>Compra segura</span><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6.2C4 16.4 7.4 20.6 12 22c4.6-1.4 8-5.6 8-10.8V5z" fill="currentColor"/><path d="m8.5 12 2.4 2.4L15.5 9.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Privacidade protegida</span><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.2 3 3 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Garantia de [X] dias</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. Acesso -->
+<section class="acesso">
+  <div class="wrap center">
+    <h2 class="h2 rv">Compre agora e receba seu acesso no e&#8209;mail imediatamente!</h2>
+    <div class="ac-grid">
+      <div class="card ac-c rv lift"><div class="ic-w"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="42" height="31" rx="8" fill="currentColor"/><path d="M11 18l13 9 13-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Acesse seu e-mail</h3><p>Assim que finalizar a compra, o acesso chega no seu e-mail.</p></div>
+      <div class="card ac-c rv lift"><div class="ic-w"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 7 9.5v12.2C7 33 15.2 41.4 24 45c8.8-3.6 17-12 17-23.3V9.5z" fill="currentColor"/><path d="M16.5 24.5l5.2 5.2L32 19.4" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Acesso ao produto</h3><p>Aula, apostila, simulador e planilha de classificação fiscal liberados na hora.</p></div>
+      <div class="card ac-c rv lift"><div class="ic-w"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 3h17l11 11v24a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V10a7 7 0 0 1 7-7z" fill="currentColor"/><path d="M29 3v7a4 4 0 0 0 4 4h7" fill="#fff" fill-opacity=".45"/><g stroke="#fff" stroke-width="3.6" stroke-linecap="round"><path d="M14 23h18M14 30h18M14 37h10"/></g></svg></div><h3>Tudo pronto!</h3><p>É só abrir o simulador e refazer a apuração dos seus clientes para 2027.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. Duas escolhas -->
+<section class="esc-h"><div class="wrap"><h2 class="h2 rv">Agora você tem <span class="gold2">duas escolhas</span>:</h2></div></section>
+<section class="esc">
+  <div class="wrap">
+    <div class="esc-grid">
+      <div class="card op rv lift"><div class="op-top"><span class="emo" aria-hidden="true">😔</span><div><span class="tag" style="background:#5B6573">Opção 1</span><h3>Apurar 2027 do jeito antigo</h3></div></div><p>👉🏽 Montar a conta com notícia solta, descobrir a diferença só no acerto do 4º trimestre e explicar ao cliente por que o imposto subiu depois que ele já pagou.</p></div>
+      <div class="card op good rv lift"><div class="op-top"><span class="emo" aria-hidden="true">✅</span><div><span class="tag" style="background:var(--green)">Opção 2</span><h3>Usar o material pronto e conferido</h3></div></div><p>Entrar no mini curso Novo Lucro Presumido, abrir o simulador e chegar a janeiro sabendo o custo de cada cliente e qual regime faz sentido para ele.</p></div>
+    </div>
+    <div class="esc-end rv">
+      <h2 class="h2">Eu sei (e você também sabe):<br><span class="green">a opção 2 é a mais inteligente</span>.</h2>
+      <p>Então clique no botão abaixo e garanta agora o mini curso Novo Lucro Presumido.</p>
+      <a class="cta" href="#checkout" style="margin-top:12px">QUERO A OPÇÃO 2 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 15. Professor -->
+<section class="prof">
+  <div class="wrap">
+    <div class="prof-t rv">
+      <h2>Aprenda com quem conhece a <span class="gold2">prática tributária</span>.</h2>
+      <p class="nm">Bruno Viana</p>
+      <p class="d">Professor e profissional com mais de 15 anos de atuação na área tributária.</p>
+      <p class="d">Ao longo da carreira, analisou mais de R$ 50 milhões em autos de infração de ICMS, desenvolvendo uma abordagem voltada para identificar onde os erros acontecem e quais perguntas precisam ser feitas antes de orientar um cliente.</p>
+      <p class="d">Criador da Mentoria Contador Tributarista, fundador da Academia Elite Fiscal e responsável pela Pós-Graduação em Reforma Tributária e Compliance Empresarial reconhecida pelo MEC. Sua missão: transformar legislação complexa em conhecimento prático que gera resultados reais.</p>
+      <a class="cta" href="#oferta" style="align-self:flex-start;margin-top:8px">QUERO ESTUDAR COM BRUNO VIANA</a>
+    </div>
+    <div class="prof-img rv"><img src="img/bruno-viana.jpg" loading="lazy" alt="Prof. Bruno Viana"></div>
+  </div>
+</section>
+
+<!-- 16. Oferta repetida -->
+<section class="rep">
+  <div class="wrap">
+    <div class="card offer rv">
+      <div class="off-m">
+        <div class="off-ap"><div class="k">APOSTILA</div><div class="t">Lucro Presumido em três tempos</div></div>
+        <div class="off-sm"><div class="k">SIMULADOR</div><div class="t">IRPJ + CSLL por trimestre</div></div>
+      </div>
+      <div class="off-t">
+        <div class="off-logo"><img src="img/logo-720.webp" alt="Mini curso Novo Lucro Presumido" width="720" height="240" loading="lazy"></div>
+        <div class="hr"></div>
+        <div class="price">[PARCELAS] de R$ [VALOR]</div>
+        <div style="color:var(--ink2)">ou R$ 37,00 à vista</div>
+        <div class="hr"></div>
+        <a class="cta" href="#checkout">QUERO O MEU</a>
+        <div class="safe"><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="16" r="1.8" fill="#fff"/></svg>Compra segura</span><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6.2C4 16.4 7.4 20.6 12 22c4.6-1.4 8-5.6 8-10.8V5z" fill="currentColor"/><path d="m8.5 12 2.4 2.4L15.5 9.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Privacidade protegida</span><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.2 3 3 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Garantia de [X] dias</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17. FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <h2 class="h2 center rv">Perguntas frequentes</h2>
+    <div class="faq-l">
+      <details class="card"><summary>Qual é a forma de pagamento?<i></i></summary><p>[PIX, boleto e cartão de crédito em até X vezes.]</p></details>
+      <details class="card"><summary>Posso parcelar?<i></i></summary><p>[CONFIRMAR: em até X vezes no cartão de crédito.]</p></details>
+      <details class="card"><summary>O material já considera a LC 239/2026?<i></i></summary><p>Sim. A apostila foi atualizada até 25/11/2026, com a LC 239/2026 publicada no DOU de 24/11/2026, e o simulador já traz o acréscimo de 20% para 2027.</p></details>
+      <details class="card"><summary>O curso serve para qualquer empresa do Lucro Presumido?<i></i></summary><p>Sim. A troca do PIS/Cofins pela CBS em 2027 muda a apuração de todas as empresas do regime, e a comparação Presumido x Real vale para qualquer porte. O acréscimo na presunção é uma das mudanças que o curso explica, ao lado de todas as outras.</p></details>
+      <details class="card"><summary>O acesso é por quanto tempo?<i></i></summary><p>12 meses a partir da data da compra, com acesso a todo o conteúdo e atualizações publicadas durante o período.</p></details>
+      <details class="card"><summary>Tenho acesso imediato após a compra?<i></i></summary><p>Sim. O acesso à plataforma é liberado imediatamente após a confirmação do pagamento.</p></details>
+      <details class="card"><summary>E se eu não ficar satisfeito?<i></i></summary><p>[CONFIRMAR: você tem X dias de garantia. Se não ficar satisfeito, basta pedir o reembolso dentro desse prazo e devolvemos 100% do valor pago.]</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 18. Rodapé -->
+<footer>
+  <img src="img/logo-branco-720.webp" alt="Mini curso Novo Lucro Presumido" width="720" height="240" class="foot-logo" loading="lazy">
+  <p style="margin-top:12px">Tem alguma dúvida? Mande pelo e-mail: <strong style="color:var(--bg)">[E-MAIL DE CONTATO]</strong></p>
+  <p style="max-width:640px;margin:14px auto 0;font-size:13px;color:#B4B4BA">Material com finalidade didática. Os cálculos são simplificados e não substituem a análise do caso concreto. Confirme a alíquota da CBS fixada pelo Senado e a regulamentação da Receita para a CSLL de março de 2027.</p>
+</footer>
+<div class="copy">Academia Elite Fiscal · Todos os direitos reservados ©</div>
+
+<script>
+(function(){
+  /* ---------- revelação e hover no mobile ---------- */
+  const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>rvIO.observe(el));
+  if(matchMedia('(hover:none)').matches){
+    const actIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-active',e.isIntersecting)),{rootMargin:'-42% 0px -42% 0px'});
+    document.querySelectorAll('.lift,.del,.np,.faq details').forEach(el=>actIO.observe(el));
+  }
+
+  /* ---------- linha de check (hover no desktop, rolagem no mobile) ---------- */
+  document.querySelectorAll('.chk').forEach(box=>{
+    const items=[...box.children];
+    const lvl=n=>{items.forEach((d,i)=>d.classList.toggle('on',i<n));
+      const f=n>0?items[n-1].offsetTop-items[0].offsetTop:0;box.style.setProperty('--fill',f+'px')};
+    if(matchMedia('(hover:none)').matches){
+      let raf=0;const upd=()=>{raf=0;const lim=innerHeight*.62;lvl(items.filter(d=>d.getBoundingClientRect().top+14<lim).length)};
+      addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd();
+    }else{
+      const card=box.closest('.pv-card');let tm=[];
+      const stop=()=>{tm.forEach(clearTimeout);tm=[]};
+      card.addEventListener('mouseenter',()=>{stop();items.forEach((d,i)=>tm.push(setTimeout(()=>lvl(i+1),i*180)))});
+      card.addEventListener('mouseleave',()=>{stop();lvl(0)});
+    }
+  });
+
+  /* ---------- recapitulação: preços entram e são riscados, depois o total ---------- */
+  document.querySelectorAll('.recap').forEach(rc=>{
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const rows=[...rc.querySelectorAll('.rc-row')];
+    rows.forEach((r,i)=>r.style.setProperty('--d',(i*.5+.2)+'s'));
+    const tot=rc.querySelector('.rc-tot');
+    if(tot){tot.style.setProperty('--dt',(rows.length*.5+.5)+'s');tot.style.setProperty('--d',(rows.length*.5+.95)+'s')}
+    rc.classList.add('anim');
+    const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){rc.classList.add('go');io.disconnect()}},{threshold:.35});
+    io.observe(rc);
+  });
+
+  /* ---------- dados da planilha (abas Preencher / Parametros / Resultado, exemplo 2027) ---------- */
+  const ROWS=[
+    {m:'Jan',a:'Serviços em geral',d:'sv',v:500000,t:1},
+    {m:'Fev',a:'Serviços em geral',d:'sv',v:500000,t:1},
+    {m:'Mar',a:'Serviços em geral',d:'sv',v:500000,t:1},
+    {m:'Abr',a:'Comércio e indústria',d:'co',v:800000,t:2},
+    {m:'Abr',a:'Serviços hospitalares',d:'ho',v:300000,t:2},
+    {m:'Abr',a:'Serviços em geral',d:'sv',v:400000,t:2}
+  ];
+  const PRES=[{a:'Serviços em geral',d:'sv',f:32,t:38.4},{a:'Comércio e indústria',d:'co',f:8,t:9.6},{a:'Serviços hospitalares',d:'ho',f:8,t:9.6}];
+  const RES=[
+    ['Receita bruta',[1500000,1500000,0,0,3000000]],
+    ['Base IRPJ',[496000,223200,0,0,719200]],
+    ['IRPJ 15%',[74400,33480,0,0,107880]],
+    ['Adicional 10%',[43600,16320,0,0,59920]],
+    ['CSLL 9%',[43200,24180,0,0,67380]],
+    ['A recolher',[161200,73980,0,0,235180],'pos'],
+    ['Peso na receita',[10.75,4.93,0,0,7.84],'pct']
+  ];
+
+  const $=s=>document.querySelector(s), sim=$('#sim'), stageDev=$('#stageDev');
+  const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+  const pct=(n,d=1)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+  const pct1=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:n%1?1:0,maximumFractionDigits:1})+'%';
+
+  /* ---------- monta as abas como grade de planilha ---------- */
+  function build(sheet,cols,hide,rows){
+    rows=[...rows,...Array(Math.max(0,24-rows.length)).fill([])];
+    let h='<div class="c corner"></div>'+cols.map(L=>`<div class="c ch${hide.includes(L)?' hp':''}" data-col="${L}">${L}</div>`).join('');
+    rows.forEach((row,ri)=>{
+      const R=ri+1;h+=`<div class="c rh" data-row="${R}">${R}</div>`;let ci=0;
+      row.forEach(cell=>{
+        if(typeof cell==='string')cell={t:cell};
+        const L=cols[ci];
+        if(cell.full){h+=`<div class="c ${cell.c||''}" style="grid-column:2/-1" data-col="${L}" data-row="${R}"><span>${cell.t}</span></div>`;ci=cols.length;return}
+        const s=cell.s||1,hp=hide.includes(L)?' hp':'';
+        const inner=cell.k?`<span class="v">${cell.t||''}</span>`:`<span>${cell.t||''}</span>`;
+        h+=`<div class="c ${cell.c||''}${hp}" data-col="${L}" data-row="${R}"${cell.k?` data-k="${cell.k}"`:''}${s>1?` style="grid-column:span ${s}"`:''}>${inner}</div>`;ci+=s;
+      });
+      while(ci<cols.length){const L=cols[ci];h+=`<div class="c${hide.includes(L)?' hp':''}" data-col="${L}" data-row="${R}"></div>`;ci++}
+    });
+    sheet.innerHTML=h+'<div class="sel"><i></i></div>';
+  }
+  const hd=(t,c='')=>({t,c:'hd '+c});
+  build($('#shFill'),['A','B','C','D','E'],['E'],[
+    [{t:'Simulador do Lucro Presumido — IRPJ + CSLL',c:'ttl',full:1}],
+    [{t:'Preencha só as células amarelas, de cima para baixo.',c:'note',full:1}],
+    ['',{t:'Ano-calendário',c:'b'},{k:'yr',c:'inp r b'},''],
+    [hd('Mês'),hd('Atividade'),hd('Receita (R$)','r'),hd('Tri','ctr')],
+    ...ROWS.map((r,i)=>[{k:'m'+i,c:'inp',t:r.m},{k:'a'+i,c:'inp',t:`<i class="dot d-${r.d}"></i>${r.a}`},{k:'v'+i,c:'inp r'},{k:'t'+i,c:'ctr',t:`<span class="tri${r.t===2?' t2':''}">${r.t}º</span>`}]),
+    ['',{t:'Total do ano',c:'b r'},{k:'sum',c:'r tot'},'']
+  ]);
+  build($('#shParam'),['A','B','C','D','E'],['E'],[
+    [{t:'Parâmetros — acréscimo na presunção (LC 239/2026)',c:'ttl',full:1}],
+    [{t:'Ano escolhido: 2027 · acréscimo relativo de 20%',c:'note',full:1}],
+    [hd('Atividade'),hd('Antes','r'),hd('Acrésc.','r'),hd('2027','r')],
+    ...PRES.map((p,i)=>[{t:`<i class="dot d-${p.d}"></i>${p.a}`},{t:p.f+'%',c:'r'},{t:'× 1,20',c:'r mut'},{k:'p'+i,c:'r b'}]),
+    [],
+    [{t:'Limite e excesso — 1º trimestre',c:'hd',full:1}],
+    ['Limite por trimestre',{k:'l1',c:'r db',s:3}],
+    ['Receita do 1º tri',{k:'l2',c:'r db',s:3}],
+    [{t:'Excesso (majorado)',c:'b'},{k:'l3',c:'r db acc b',s:3}]
+  ]);
+  build($('#shRes'),['A','B','C','D','E','F','G','H'],['D','E','G','H'],[
+    [{t:'Resultado — IRPJ + CSLL · 2027',c:'ttl',full:1}],
+    [hd(''),hd('1º tri','r'),hd('2º tri','r'),hd('3º tri','r'),hd('4º tri','r'),hd('Total','r')],
+    ...RES.map((r,ri)=>[{t:r[0],c:(r[2]==='pos'?'pos':'')},...r[1].map((v,j)=>({k:`r${ri}c${j}`,c:'r'+(r[2]==='pos'?' pos':'')+(j===4?' b':'')}))])
+  ]);
+  const plot=$('#xcPlot');
+  [161200,73980,0,0].forEach(v=>{const h=v/161200*100;plot.insertAdjacentHTML('beforeend',`<div class="xc-col"><span class="xc-v" style="bottom:calc(${h}% + 4px)">${v?fmt(v):''}</span><div class="xc-bar" data-h="${h}"></div></div>`)});
+
+  const K=(sc,k)=>$(`#${sc} [data-k="${k}"]`), V=c=>c.querySelector('.v');
+  const cellAt=(sc,col,row)=>$(`#${sc} .c[data-col="${col}"][data-row="${row}"]:not(.ch):not(.rh)`);
+
+  /* ---------- relógio que pausa fora da tela ---------- */
+  let visible=false;
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.15}).observe(sim);
+  const frame=()=>new Promise(r=>requestAnimationFrame(r));
+  async function wait(ms){let t=0,last=performance.now();while(t<ms){const now=await frame();if(visible)t+=now-last;last=now}}
+  async function tween(dur,fn){let t=0,last=performance.now();while(t<dur){const now=await frame();if(visible)t+=now-last;last=now;const k=Math.min(t/dur,1);fn(1-Math.pow(1-k,3))}fn(1)}
+
+  /* ---------- inclinação suave com o mouse (desktop) ---------- */
+  if(matchMedia('(hover:hover) and (min-width:900px)').matches){
+    const hero=document.querySelector('.hero');
+    hero.addEventListener('mousemove',e=>{
+      const r=stageDev.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      sim.style.transform=`perspective(1800px) rotateY(${x*5}deg) rotateX(${-y*4}deg)`;
+    });
+    hero.addEventListener('mouseleave',()=>sim.style.transform='');
+  }
+
+  /* ---------- helpers ---------- */
+  const ptr=$('#ptr'),fxRef=$('#fxRef'),fxVal=$('#fxVal'),sumBar=$('#sumBar');
+  const fx=(r,v)=>{fxRef.textContent=r;fxVal.textContent=v};
+  const tab=n=>sim.querySelector(`#tabs [data-tab="${n}"]`);
+  function select(c){
+    if(!c)return;
+    const sh=c.parentElement,sel=sh.querySelector('.sel');
+    sel.classList.add('show');
+    sel.style.transform=`translate(${c.offsetLeft-1}px,${c.offsetTop-1}px)`;
+    sel.style.width=(c.offsetWidth+1)+'px';sel.style.height=(c.offsetHeight+1)+'px';
+    sh.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
+    sh.querySelector(`.ch[data-col="${c.dataset.col}"]`)?.classList.add('hl');
+    sh.querySelector(`.rh[data-row="${c.dataset.row}"]`)?.classList.add('hl');
+  }
+  const flash=c=>{c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')};
+  async function point(el){
+    const s=sim.getBoundingClientRect(),r=el.getBoundingClientRect(),k=s.width/sim.offsetWidth||1;
+    ptr.classList.add('show');
+    ptr.style.transform=`translate(${(r.left-s.left+r.width/2)/k}px,${(r.top-s.top+r.height/2)/k}px)`;
+    await wait(560);
+    ptr.classList.remove('click');void ptr.offsetWidth;ptr.classList.add('click');
+    await wait(200);
+  }
+  function scene(name){
+    sim.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.dataset.scene===name));
+    sim.querySelectorAll('#tabs .st').forEach(t=>t.classList.toggle('on',t.dataset.tab===name));
+  }
+  const float=(id,on)=>$(id).classList.toggle('on',on);
+
+  function reset(){
+    sim.querySelectorAll('[data-k]').forEach(c=>{c.classList.remove('show','go','flash');if(!/^(m|a|t)\d$/.test(c.dataset.k))V(c).textContent=''});
+    V(K('shFill','yr')).textContent='2026';K('shFill','yr').classList.add('show');
+    sim.querySelectorAll('.sel').forEach(s=>s.classList.remove('show'));
+    sim.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));
+    $('#res').classList.remove('res-on');plot.querySelectorAll('.xc-bar').forEach(b=>b.style.height='0');
+    sumBar.textContent='0';float('#f1',false);float('#f2',false);
+  }
+  function resVal(ri,j,v){return RES[ri][2]==='pct'?(v?pct(v,2):'–'):(RES[ri][1][j]?fmt(v):'–')}
+
+  function finalState(){ // movimento reduzido: aba Resultado parada
+    scene('res');
+    RES.forEach((r,ri)=>r[1].forEach((v,j)=>{const c=K('shRes',`r${ri}c${j}`);c.classList.add('show');V(c).textContent=resVal(ri,j,v);if(!v)c.classList.add('mut')}));
+    $('#res').classList.add('res-on');plot.querySelectorAll('.xc-bar').forEach(b=>b.style.height=b.dataset.h+'%');
+    select(K('shRes','r5c4'));fx('F8','=SOMA(B8:E8)');sumBar.textContent='235.180';float('#f2',true);
+  }
+
+  async function run(){
+    while(true){
+      reset();
+      /* ABA PREENCHER */
+      scene('fill');
+      const yr=K('shFill','yr');
+      select(yr);fx('C3','2026');
+      await wait(700);
+      await point(yr);
+      V(yr).textContent='2027';flash(yr);fx('C3','2027');
+      await wait(450);
+      let acc=0;
+      for(let i=0;i<ROWS.length;i++){
+        const d=ROWS[i],R=5+i,cv=K('shFill','v'+i);
+        K('shFill','m'+i).classList.add('show');K('shFill','a'+i).classList.add('show');
+        await point(cv);select(cv);cv.classList.add('show');
+        const a0=acc;
+        await tween(520,k=>{const v=d.v*k;V(cv).textContent=fmt(v);fx('C'+R,String(Math.round(v)));sumBar.textContent=fmt(v)});
+        acc+=d.v;
+        const ct=K('shFill','t'+i);select(ct);ct.classList.add('show');flash(ct);
+        fx('D'+R,`=ARRED.PARA.CIMA(CORRESP(A${R};Meses;0)/3;0)`);
+        await wait(260);
+      }
+      const cs=K('shFill','sum');select(cs);cs.classList.add('show');fx('C11','=SOMA(C5:C10)');
+      await tween(700,k=>{V(cs).textContent=fmt(acc*k);sumBar.textContent=fmt(acc*k)});
+      flash(cs);
+      await wait(1200);
+
+      /* ABA PARÂMETROS */
+      await point(tab('param'));
+      scene('param');
+      await wait(450);
+      float('#f1',true);
+      for(let i=0;i<PRES.length;i++){
+        const p=PRES[i],c=K('shParam','p'+i);
+        select(c);c.classList.add('show');fx('D'+(4+i),`=B${4+i}*(1+20%)`);
+        await tween(620,k=>{V(c).textContent=pct1(Math.round((p.f+(p.t-p.f)*k)*10)/10)});
+        flash(c);sumBar.textContent=pct1(p.t);
+        await wait(260);
+      }
+      const L=[['l1',1250000,'83.33%','1250000'],['l2',1500000,'100%','=SOMA(Preencher!C5:C7)'],['l3',250000,'16.67%','=MÁXIMO(0;B10-B9)']];
+      for(let i=0;i<L.length;i++){
+        const [k,v,w,f]=L[i],c=K('shParam',k);
+        select(c);c.classList.add('show');c.style.setProperty('--w',w);c.classList.add('go');fx('B'+(9+i),f);
+        await tween(650,q=>{V(c).textContent=fmt(v*q)});
+        sumBar.textContent=fmt(v);
+        await wait(320);
+      }
+      flash(K('shParam','l3'));
+      await wait(1700);
+
+      /* ABA RESULTADO */
+      await point(tab('res'));
+      float('#f1',false);
+      scene('res');
+      ptr.classList.remove('show');
+      await wait(400);
+      for(let ri=0;ri<RES.length;ri++){
+        const r=RES[ri],R=3+ri,last=K('shRes',`r${ri}c4`);
+        select(last);fx('F'+R,`=SOMA(B${R}:E${R})`);
+        const cells=r[1].map((v,j)=>{const c=K('shRes',`r${ri}c${j}`);c.classList.add('show');if(!v)c.classList.add('mut');return c});
+        await tween(380,k=>{cells.forEach((c,j)=>V(c).textContent=resVal(ri,j,r[1][j]*k));sumBar.textContent=resVal(ri,4,r[1][4]*k)});
+        if(r[2]==='pos')cells.forEach(flash);
+        await wait(140);
+      }
+      select(K('shRes','r5c4'));fx('F8','=SOMA(B8:E8)');sumBar.textContent='235.180';
+      $('#res').classList.add('res-on');
+      plot.querySelectorAll('.xc-bar').forEach((b,i)=>setTimeout(()=>{b.style.height=b.dataset.h+'%'},250+i*140));
+      await wait(1100);
+      float('#f2',true);
+      await wait(4300);
+      float('#f2',false);
+      await wait(400);
+    }
+  }
+
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) finalState();
+  else run();
+})();
+</script>
+</body>
+</html>
